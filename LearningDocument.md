@@ -1,0 +1,195 @@
+# Week 2 – ASP.NET Core Web API Fundamentals
+
+# Day 1 – Project Anatomy & Routing
+
+## Objective
+
+Understand the structure of an ASP.NET Core Web API project and how an HTTP request reaches a controller.
+
+---
+
+# Concepts Learned
+
+## 1. What is a Web API?
+
+A Web API exposes HTTP endpoints that clients (browser, mobile apps, Postman, etc.) can call to perform operations such as retrieving, creating, updating, or deleting data.
+
+Example:
+
+GET /api/students
+
+returns a list of students.
+
+---
+
+## 2. Project Anatomy
+
+### Controllers
+
+- Entry point for HTTP requests.
+- Acts as the receptionist of the application.
+- Delegates work to the Service layer.
+- Should not contain business logic.
+
+---
+
+### Program.cs
+
+Program.cs is the entry point of the ASP.NET Core application.
+
+Execution Flow:
+
+1. CreateBuilder()
+2. Register Services
+3. Build()
+4. Configure Middleware
+5. Run()
+
+---
+
+### appsettings.json
+
+Stores application configuration.
+
+Examples:
+
+- Connection Strings
+- Logging
+- JWT Configuration
+- External API Keys
+
+Avoid hardcoding configuration values inside the application.
+
+---
+
+### launchSettings.json
+
+Used only during local development.
+
+Contains:
+
+- Launch URL
+- HTTP/HTTPS ports
+- Environment (Development)
+- Browser launch settings
+
+This file is not used in Production deployments.
+
+---
+
+### StudentApi.http
+
+Allows sending HTTP requests directly from Visual Studio for quick API testing.
+
+---
+
+## 3. Middleware Pipeline
+
+Every HTTP request passes through middleware before reaching the controller.
+
+Request Flow:
+
+Client
+
+?
+
+Middleware 1
+
+?
+
+Middleware 2
+
+?
+
+Controller
+
+?
+
+Response
+
+?
+
+Middleware
+
+?
+
+Client
+
+Middleware executes in the order it is registered.
+
+The response travels back in reverse order.
+
+---
+
+## 4. Dependency Injection Registration
+
+Registering a service:
+
+builder.Services.AddSingleton<IStudentService, StudentService>();
+
+does not create an object immediately.
+
+It simply tells ASP.NET Core:
+
+"If someone requests IStudentService, provide StudentService."
+
+Object creation happens only when required.
+
+---
+
+# Project Structure
+
+StudentApi
+
+- Controllers
+- Properties
+- Program.cs
+- appsettings.json
+- appsettings.Development.json
+- StudentApi.http
+- StudentApi.csproj
+
+---
+
+# Key Learnings
+
+- Controllers should remain thin.
+- Business logic belongs in Services.
+- Configuration belongs in appsettings.json.
+- Program.cs builds and configures the application.
+- Middleware processes every request.
+- Service registration is not object creation.
+
+---
+
+# Notes
+
+Q. Why should controllers be thin?
+
+A.
+
+Controllers should only receive requests, validate input, call the appropriate service, and return HTTP responses. Business logic should be placed inside the Service layer.
+
+---
+
+Q. What is Program.cs?
+
+A.
+
+Program.cs is the entry point of an ASP.NET Core application. It registers services, configures middleware, builds the application, and starts listening for HTTP requests.
+
+---
+
+Q. What is appsettings.json?
+
+A.
+
+It stores configuration values such as connection strings, logging settings, JWT configuration, and API keys.
+
+---
+
+Q. What is Middleware?
+
+A.
+
+Middleware is a software component that processes every incoming HTTP request before it reaches the controller and every outgoing response before it reaches the client.
