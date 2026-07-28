@@ -193,3 +193,14 @@ Q. What is Middleware?
 A.
 
 Middleware is a software component that processes every incoming HTTP request before it reaches the controller and every outgoing response before it reaches the client.
+
+Task 2.2 – Controllers & Routing
+
+Created a StudentsController inheriting from ControllerBase.
+Used [ApiController] to enable Web API features such as automatic model validation.
+Used [Route("api/[controller]")] for attribute routing.
+Implemented two GET endpoints:
+GET /api/students – Returns all students.
+GET /api/students/{id} – Returns a student by ID.
+Returned responses using IActionResult, allowing the API to send appropriate HTTP status codes (200 OK and 404 Not Found).
+Used Ok() for successful responses and NotFound() when a student was not found.
