@@ -194,7 +194,7 @@ A.
 
 Middleware is a software component that processes every incoming HTTP request before it reaches the controller and every outgoing response before it reaches the client.
 
-Task 2.2 – Controllers & Routing
+## Task 2.2 – Controllers & Routing
 
 Created a StudentsController inheriting from ControllerBase.
 Used [ApiController] to enable Web API features such as automatic model validation.
@@ -204,3 +204,44 @@ GET /api/students – Returns all students.
 GET /api/students/{id} – Returns a student by ID.
 Returned responses using IActionResult, allowing the API to send appropriate HTTP status codes (200 OK and 404 Not Found).
 Used Ok() for successful responses and NotFound() when a student was not found.
+
+## Task 2.3 – Repository Pattern & Dependency Injection
+
+### Objective
+Refactored the API to use a layered architecture with Repository and Service patterns.
+
+### What I implemented
+- Created a generic `IRepository<T>` interface.
+- Implemented `InMemoryRepository<T>` for in-memory data storage.
+- Introduced an `IEntity` interface to enable generic repository operations using a common `Id` property.
+- Created `IStudentService` and `StudentService` to encapsulate business operations.
+- Registered dependencies using ASP.NET Core Dependency Injection:
+  - `AddSingleton` for the repository.
+  - `AddScoped` for the service.
+- Refactored `StudentsController` to use constructor injection and delegate all work to the service.
+
+### Key Learnings
+- Controllers should remain thin and contain no business logic.
+- Services contain business rules and coordinate operations.
+- Repositories are responsible only for data access.
+- Dependency Injection promotes loose coupling and makes implementations easily replaceable.
+- Generic repositories reduce code duplication and improve reusability.
+
+## Task 2.4 – CRUD Endpoints
+
+### Objective
+Implemented complete CRUD operations for the Student API using the Service and Repository layers.
+
+### Endpoints Implemented
+- GET /api/students
+- GET /api/students/{id}
+- POST /api/students
+- PUT /api/students/{id}
+- DELETE /api/students/{id}
+
+### Key Learnings
+- Controllers should delegate all work to the service layer.
+- POST and PUT accept request bodies using model binding.
+- DELETE typically requires only the resource identifier.
+- REST APIs identify resources through URLs rather than action names.
+- `Ok()`, `NotFound()`, `BadRequest()`, and `NoContent()` are helper methods that generate appropriate HTTP responses.
