@@ -67,13 +67,8 @@ namespace StudentApi.Controllers
         }
 
         [HttpDelete("{id}")]
-        public IActionResult DeleteStudent(int id, [FromBody] Student student)
+        public IActionResult DeleteStudent(int id)
         {
-            if (id != student.Id)
-            {
-                return BadRequest();
-            }
-
             bool deleted = _studentService.DeleteStudent(id);
 
             if (!deleted)
