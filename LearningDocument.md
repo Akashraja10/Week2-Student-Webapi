@@ -245,3 +245,49 @@ Implemented complete CRUD operations for the Student API using the Service and R
 - DELETE typically requires only the resource identifier.
 - REST APIs identify resources through URLs rather than action names.
 - `Ok()`, `NotFound()`, `BadRequest()`, and `NoContent()` are helper methods that generate appropriate HTTP responses.
+
+
+## Task 2.5 – HTTP Status Codes
+
+| HTTP Verb             |     Success Status |                              Failure Status |
+| --------------------- | -----------------: | ------------------------------------------: |
+| GET /students         |         **200 OK** |                                           - |
+| GET /students/{id}    |         **200 OK** |                           **404 Not Found** |
+| POST /students        |    **201 Created** | (Will add **400 Bad Request** in Task 2.6) |
+| PUT /students/{id}    | **204 No Content** |                           **400** / **404** |
+| DELETE /students/{id} | **204 No Content** |                           **404 Not Found** |
+
+
+### Objective
+Implemented RESTful status codes for CRUD operations.
+
+### Status Codes Used
+- GET ? 200 OK / 404 Not Found
+- POST ? 201 Created using `CreatedAtAction`
+- PUT ? 204 No Content / 404 Not Found
+- DELETE ? 204 No Content / 404 Not Found
+
+### Key Learnings
+- REST APIs should communicate outcomes using appropriate HTTP status codes.
+- `CreatedAtAction()` returns 201 Created along with a Location header pointing to the newly created resource.
+- `NoContent()` is the preferred response for successful update and delete operations.
+
+---
+
+## Task 2.6 – Model Validation
+
+### Objective
+Implemented automatic model validation using Data Annotations and `[ApiController]`.
+
+### Validation Attributes Used
+- `[Required]`
+- `[Range(5,100)]`
+- `[EmailAddress]`
+
+### Experiment
+Removed `[ApiController]` and observed that invalid models reached the controller action. After adding it back, invalid requests automatically returned 400 Bad Request.
+
+### Key Learnings
+- Data Annotations define validation rules.
+- `[ApiController]` automatically checks `ModelState` and returns 400 for invalid requests.
+- Without `[ApiController]`, developers must manually validate `ModelState`.
