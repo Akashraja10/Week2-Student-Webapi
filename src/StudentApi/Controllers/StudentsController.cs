@@ -45,7 +45,9 @@ namespace StudentApi.Controllers
         public IActionResult AddStudent([FromBody]Student student)
         {
             _studentService.AddStudent(student);
-            return Ok(student);
+
+            return CreatedAtAction(nameof(GetStudent), 
+                new { id = student.Id}, student);
         }
 
         [HttpPut("{id}")]
