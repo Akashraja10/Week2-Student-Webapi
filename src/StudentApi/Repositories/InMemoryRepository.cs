@@ -17,7 +17,11 @@ namespace StudentApi.Repositories
                     Id = 1,
                     Name = "Ahash",
                     Age = 26,
-                    Email = "ahash@test.com"
+                    Email = "ahash@test.com",
+                    Marks = 450,
+                    TotalMarks = 500,
+                    IsDeleted = false,
+                    CreatedOn = DateTime.UtcNow
                 });
 
                 _items.Add((T)(IEntity)new Student
@@ -25,7 +29,11 @@ namespace StudentApi.Repositories
                     Id = 2,
                     Name = "Rahul",
                     Age = 24,
-                    Email = "rahul@test.com"
+                    Email = "rahul@test.com",
+                    Marks = 420,
+                    TotalMarks = 500,
+                    IsDeleted = false,
+                    CreatedOn = DateTime.UtcNow
                 });
 
                 _items.Add((T)(IEntity)new Student
@@ -33,7 +41,11 @@ namespace StudentApi.Repositories
                     Id = 3,
                     Name = "Priyansh",
                     Age = 22,
-                    Email = "priyansh@test.com"
+                    Email = "priyansh@test.com",
+                    Marks = 380,
+                    TotalMarks = 500,
+                    IsDeleted = false,
+                    CreatedOn = DateTime.UtcNow
                 });
             }
         }
@@ -48,6 +60,7 @@ namespace StudentApi.Repositories
         }
         public void Add(T entity)
         {
+            entity.Id = _items.Any() ? _items.Max(x => x.Id) + 1 : 1;
             _items.Add(entity);
         }
         public bool Delete(int id)

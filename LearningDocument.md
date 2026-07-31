@@ -291,3 +291,60 @@ Removed `[ApiController]` and observed that invalid models reached the controlle
 - Data Annotations define validation rules.
 - `[ApiController]` automatically checks `ModelState` and returns 400 for invalid requests.
 - Without `[ApiController]`, developers must manually validate `ModelState`.
+
+### Task 2.7 – DTO Refactoring
+
+### Objective
+ Refactor the Student API to use Data Transfer Objects (DTOs) instead of exposing the Student entity directly.
+
+### What I implemented
+- Created StudentCreateDto, StudentUpdateDto, and StudentReadDto.
+- Refactored Controller methods to accept DTOs for POST and PUT requests.
+- Converted DTOs to Student entities before passing them to the service layer.
+- Converted Student entities back to StudentReadDto before returning responses.
+- Ensured internal fields (CreatedOn, IsDeleted) are not exposed to API consumers.
+
+### Key Learnings
+- DTOs act as a contract between the API and its consumers.
+- Entities represent database/business objects, while DTOs represent request/response models.
+- Different operations (Create, Update, Read) often require different DTOs because each operation has different data requirements.
+- Mapping between DTOs and entities should be done in the Controller (or using a mapper library in larger applications).
+- Returning DTOs instead of entities improves security by preventing exposure of internal properties.
+
+### Best Practices Learned
+- Do not expose entities directly from API endpoints.
+- Use separate DTOs for Create, Update, and Read operations.
+- Keep Controllers responsible for request/response mapping while Services focus on business logic.
+
+### Task 2.8 – Strategy Pattern, Dependency Injection & Logging
+### Objective
+  Apply the Strategy Pattern in ASP.NET Core, register strategies using Dependency Injection, and implement structured logging.
+
+### What I implemented
+- Created IGradeStrategy interface.
+- Implemented:
+   PercentageGradeStrategy
+   GpaGradeStrategy
+- Registered both strategies in Program.cs.
+- Injected the strategies into StudentService using Dependency Injection.
+- Added CalculateGrade() to calculate student grades based on the selected strategy.
+- Added Marks and TotalMarks properties to the Student model and related DTOs.
+- Added a new endpoint to calculate grades using a query parameter (gradeType).
+- Injected ILogger<StudentsController> into the controller.
+- Logged:
+   Student creation (LogInformation)
+   Student not found scenarios (LogWarning)
+
+### Key Learnings
+- Strategy Pattern allows business logic to change without modifying existing code.
+- Dependency Injection automatically creates and injects required services.
+- Controllers should remain thin by delegating business logic to the Service layer.
+- ASP.NET Core automatically provides ILogger<T> through Dependency Injection.
+- Structured logging using placeholders (e.g., {StudentId}) produces cleaner and more searchable logs.
+
+### Best Practices Learned
+- Keep business logic inside the Service layer, not the Controller.
+- Depend on abstractions (interfaces) rather than concrete implementations.
+- Use Dependency Injection instead of manually creating objects with new.
+- Log important application events such as resource creation and missing resources.
+- Use Strategy Pattern when multiple interchangeable algorithms exist.

@@ -3,6 +3,7 @@ using StudentApi.Repositories;
 using StudentApi.Repositories.Interfaces;
 using StudentApi.Services;
 using StudentApi.Services.Interfaces;
+using StudentApi.Strategies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,8 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<IRepository<Student>, InMemoryRepository<Student>>();
 builder.Services.AddScoped<IStudentService, StudentService>();
+builder.Services.AddScoped<PercentageGradeStrategy>();
+builder.Services.AddScoped<GpaGradeStrategy>();
 
 var app = builder.Build();
 

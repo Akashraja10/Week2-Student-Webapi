@@ -9,6 +9,7 @@ namespace StudentApi.Services.Interfaces
         void AddStudent(Student student);
         bool UpdateStudent(Student student);
         bool DeleteStudent(int id);
+        double CalculateGrade(int studentId, string gradeType);
 
     }
 }
