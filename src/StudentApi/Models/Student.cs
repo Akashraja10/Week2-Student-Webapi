@@ -5,15 +5,12 @@ namespace StudentApi.Models
     public class Student : IEntity
     {
         public int Id { get; set; }
-        
-        [Required]
-        public string Name { get; set; } = string.Empty;
-        
-        [Range(5, 100)]
+        public string Name { get; set; } = string.Empty;      
         public int Age { get; set; }
-        
-        [Required]
-        [EmailAddress]
         public string Email { get; set; } = string.Empty;
+        public bool IsDeleted { get; set; }
+        public DateTime CreatedOn { get; set; }
+        public int Marks { get; set; }
+        public int TotalMarks { get; set; }
     }
 }
