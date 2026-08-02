@@ -45,6 +45,16 @@ namespace StudentApi.Services
         {
             return _repository.GetAll();
         }
+        public IEnumerable<Student> SearchStudents(string name)
+        {
+            if(string.IsNullOrWhiteSpace(name))
+            {
+                return Enumerable.Empty<Student>();
+            }
+
+            return _repository.GetAll()
+                .Where(s => s.Name.Contains(name, StringComparison.OrdinalIgnoreCase));
+        }
         public Student? GetStudentById(int id)
         {
             return _repository.GetById(id);

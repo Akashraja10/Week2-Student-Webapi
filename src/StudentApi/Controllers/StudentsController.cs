@@ -44,6 +44,15 @@ namespace StudentApi.Controllers
 
             return Ok(students);
         }
+        [HttpGet("search")]
+        public IActionResult SearchStudents(string name)
+        {
+            var students = _studentService.SearchStudents(name)
+                .Select(student => MapToReadDto(student)).ToList();
+            
+            return Ok(students);
+        }
+
 
         [HttpGet("{id}/grade")]
         public IActionResult GetGrade(int id, string gradeType)

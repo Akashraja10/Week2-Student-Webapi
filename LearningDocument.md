@@ -348,3 +348,51 @@ Removed `[ApiController]` and observed that invalid models reached the controlle
 - Use Dependency Injection instead of manually creating objects with new.
 - Log important application events such as resource creation and missing resources.
 - Use Strategy Pattern when multiple interchangeable algorithms exist.
+
+### Task 2.9 – Student Search API
+### Objective
+   Implement a search endpoint that filters students by name using LINQ in the Service layer while keeping the Controller free from business logic.
+
+### What I implemented
+- Added SearchStudents(string name) to IStudentService.
+- Implemented case-insensitive name filtering using LINQ in StudentService.
+- Added GET /api/students/search?name=... endpoint.
+- Returned 200 OK with matching students.
+- Returned an empty list ([]) when no students matched the search.
+- Reused existing DTO mapping to keep the response consistent.
+
+### Key Learnings
+- Search logic belongs in the Service layer, not the Controller.
+- LINQ provides a clean and readable way to filter collections.
+- Search endpoints should return 200 OK even when no matching records are found.
+- Controllers should remain thin by delegating filtering logic to the Service layer.
+
+### Best Practices Learned
+- Keep filtering and business rules inside the Service layer.
+- Return an empty collection instead of 404 Not Found when no search results exist.
+- Reuse mapping methods to avoid duplicate DTO conversion code.
+
+### Task 2.10 – Stretch Goal (Teachers API)
+
+## Status
+Not Implemented (Stretch Task)
+
+## Reason
+Task 2.10 was marked as a stretch goal. Priority was given to completing all mandatory 
+Week 2 deliverables, including:
+
+Student CRUD API
+DTO implementation
+Repository Pattern
+Strategy Pattern
+Dependency Injection
+Logging
+Search API
+Swagger documentation
+Unit Testing
+
+The Teachers API would follow the same architecture and implementation pattern as the Student API and can be added later without impacting the mandatory submission.
+
+### Learning
+A well-designed architecture allows new modules (such as Teachers) to be implemented by reusing the same Controller-Service-Repository pattern.
+Prioritizing mandatory deliverables before optional enhancements is an important software delivery practice.
